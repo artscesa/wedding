@@ -1,0 +1,6 @@
+{
+  "name": "Wedding Planning",
+  "description": "แอปวางแผนแต่งงานสำหรับคู่รัก ใช้งานง่ายบนมือถือ พร้อมเช็คลิสต์ความพร้อม ร้านค้าครบวงจร และออกแบบการ์ดแต่งงานออนไลน์",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

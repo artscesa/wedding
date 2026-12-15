@@ -1,0 +1,259 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidCategory(categoryId) {
+      return categoryId in [
+        'venue',
+        'rings',
+        'attire',
+        'prewedding',
+        'favors',
+        'photoVideo',
+        'cards',
+        'extras'
+      ];
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOwner(coupleId) {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.uid == coupleId;
+    }
+
+    function isValidChecklist(checklist) {
+      return checklist is map &&
+        checklist.keys().hasAll(['venue', 'rings', 'attire', 'prewedding', 'favors', 'photoVideo', 'cards', 'extras']) &&
+        checklist.keys().hasOnly(['venue', 'rings', 'attire', 'prewedding', 'favors', 'photoVideo', 'cards', 'extras']) &&
+        checklist.venue is bool &&
+        checklist.rings is bool &&
+        checklist.attire is bool &&
+        checklist.prewedding is bool &&
+        checklist.favors is bool &&
+        checklist.photoVideo is bool &&
+        checklist.cards is bool &&
+        checklist.extras is bool;
+    }
+
+    function isValidCoupleProfile(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'partner1FirstName',
+          'partner1LastName',
+          'partner2FirstName',
+          'partner2LastName',
+          'timeline',
+          'province',
+          'district',
+          'onboardingCompleted',
+          'checklist',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'partner1FirstName',
+          'partner1LastName',
+          'partner2FirstName',
+          'partner2LastName',
+          'timeline',
+          'targetDateLabel',
+          'province',
+          'district',
+          'onboardingCompleted',
+          'checklist',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.partner1FirstName is string && data.partner1FirstName.size() >= 1 && data.partner1FirstName.size() <= 60 &&
+        data.partner1LastName is string && data.partner1LastName.size() >= 1 && data.partner1LastName.size() <= 60 &&
+        data.partner2FirstName is string && data.partner2FirstName.size() >= 1 && data.partner2FirstName.size() <= 60 &&
+        data.partner2LastName is string && data.partner2LastName.size() >= 1 && data.partner2LastName.size() <= 60 &&
+        data.timeline in ['3_months', '6_months', '1_year', 'more_than_1_year', 'undecided'] &&
+        (!('targetDateLabel' in data) || (data.targetDateLabel is string && data.targetDateLabel.size() <= 60)) &&
+        data.province is string && data.province.size() >= 1 && data.province.size() <= 60 &&
+        data.district is string && data.district.size() >= 1 && data.district.size() <= 60 &&
+        data.onboardingCompleted is bool &&
+        isValidChecklist(data.checklist) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBoundedStringList(arr) {
+      return arr is list &&
+        arr.size() <= 10 &&
+        (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 60));
+    }
+
+    function isValidCategoryPlan(data, coupleId, categoryId) {
+      return data.keys().hasAll(['ownerId', 'categoryId', 'completed', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'categoryId',
+          'completed',
+          'selectedVendorId',
+          'selectedVendorName',
+          'vendorPhone',
+          'estimatedBudget',
+          'notes',
+          'province',
+          'district',
+          'ringStyle',
+          'favorMaxPrice',
+          'favorQuantity',
+          'selectedLocations',
+          'selectedExtras',
+          'cardTemplate',
+          'cardTitle',
+          'cardDateText',
+          'cardVenueText',
+          'cardMessage',
+          'cardSentToShop',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == coupleId &&
+        data.ownerId == request.auth.uid &&
+        data.categoryId == categoryId &&
+        isValidCategory(data.categoryId) &&
+        data.completed is bool &&
+        (!('selectedVendorId' in data) || (data.selectedVendorId is string && data.selectedVendorId.size() <= 80)) &&
+        (!('selectedVendorName' in data) || (data.selectedVendorName is string && data.selectedVendorName.size() <= 120)) &&
+        (!('vendorPhone' in data) || (data.vendorPhone is string && data.vendorPhone.size() <= 40)) &&
+        (!('estimatedBudget' in data) || (data.estimatedBudget is number && data.estimatedBudget >= 0 && data.estimatedBudget <= 100000000)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        (!('province' in data) || (data.province is string && data.province.size() <= 60)) &&
+        (!('district' in data) || (data.district is string && data.district.size() <= 60)) &&
+        (!('ringStyle' in data) || (data.ringStyle is string && data.ringStyle.size() <= 60)) &&
+        (!('favorMaxPrice' in data) || (data.favorMaxPrice is number && data.favorMaxPrice >= 0 && data.favorMaxPrice <= 100000)) &&
+        (!('favorQuantity' in data) || (data.favorQuantity is number && data.favorQuantity >= 0 && data.favorQuantity <= 100000)) &&
+        (!('selectedLocations' in data) || isValidBoundedStringList(data.selectedLocations)) &&
+        (!('selectedExtras' in data) || isValidBoundedStringList(data.selectedExtras)) &&
+        (!('cardTemplate' in data) || (data.cardTemplate is string && data.cardTemplate.size() <= 60)) &&
+        (!('cardTitle' in data) || (data.cardTitle is string && data.cardTitle.size() <= 120)) &&
+        (!('cardDateText' in data) || (data.cardDateText is string && data.cardDateText.size() <= 120)) &&
+        (!('cardVenueText' in data) || (data.cardVenueText is string && data.cardVenueText.size() <= 160)) &&
+        (!('cardMessage' in data) || (data.cardMessage is string && data.cardMessage.size() <= 300)) &&
+        (!('cardSentToShop' in data) || (data.cardSentToShop is bool)) &&
+        data.updatedAt is timestamp;
+    }
+
+    match /couples/{coupleId} {
+      allow get: if isValidId(coupleId) && isVerifiedOwner(coupleId);
+      allow list: if false;
+      allow create: if isValidId(coupleId) &&
+        isVerifiedOwner(coupleId) &&
+        isValidCoupleProfile(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(coupleId) &&
+        isVerifiedOwner(coupleId) &&
+        isValidCoupleProfile(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'partner1FirstName',
+            'partner1LastName',
+            'partner2FirstName',
+            'partner2LastName',
+            'timeline',
+            'targetDateLabel',
+            'province',
+            'district',
+            'updatedAt'
+          ]) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'checklist',
+            'updatedAt'
+          ]) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'onboardingCompleted',
+            'checklist',
+            'updatedAt'
+          ])
+        );
+      allow delete: if false;
+
+      match /plans/{categoryId} {
+        allow get: if isValidId(coupleId) && isValidCategory(categoryId) && isVerifiedOwner(coupleId);
+        allow list: if isValidId(coupleId) && isVerifiedOwner(coupleId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(coupleId) &&
+          isValidCategory(categoryId) &&
+          isVerifiedOwner(coupleId) &&
+          isValidCategoryPlan(incoming(), coupleId, categoryId) &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/couples/$(coupleId));
+        allow update: if isValidId(coupleId) &&
+          isValidCategory(categoryId) &&
+          isVerifiedOwner(coupleId) &&
+          isValidCategoryPlan(incoming(), coupleId, categoryId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().categoryId == existing().categoryId &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/couples/$(coupleId)) &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'completed',
+              'updatedAt'
+            ]) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'selectedVendorId',
+              'selectedVendorName',
+              'vendorPhone',
+              'estimatedBudget',
+              'notes',
+              'completed',
+              'updatedAt'
+            ]) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'province',
+              'district',
+              'ringStyle',
+              'favorMaxPrice',
+              'favorQuantity',
+              'selectedLocations',
+              'selectedExtras',
+              'cardTemplate',
+              'cardTitle',
+              'cardDateText',
+              'cardVenueText',
+              'cardMessage',
+              'cardSentToShop',
+              'selectedVendorId',
+              'selectedVendorName',
+              'vendorPhone',
+              'estimatedBudget',
+              'notes',
+              'completed',
+              'updatedAt'
+            ])
+          );
+        allow delete: if isValidId(coupleId) && isValidCategory(categoryId) && isVerifiedOwner(coupleId);
+      }
+    }
+  }
+}

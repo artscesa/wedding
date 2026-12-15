@@ -1,0 +1,208 @@
+{
+  "entities": {
+    "CoupleProfile": {
+      "title": "CoupleProfile",
+      "description": "Wedding planning profile, couple names, target timeline, home location, and 8-category readiness checklist.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the couple account owner."
+        },
+        "partner1FirstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "First name of partner 1."
+        },
+        "partner1LastName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Last name of partner 1."
+        },
+        "partner2FirstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "First name of partner 2."
+        },
+        "partner2LastName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Last name of partner 2."
+        },
+        "timeline": {
+          "type": "string",
+          "enum": ["3_months", "6_months", "1_year", "more_than_1_year", "undecided"],
+          "description": "Planned wedding timeframe."
+        },
+        "targetDateLabel": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional target wedding month or date note."
+        },
+        "province": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Preferred or home province for distance calculation."
+        },
+        "district": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Preferred or home district."
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether initial sign-up survey has been completed."
+        },
+        "checklist": {
+          "type": "object",
+          "description": "Completion status across the 8 wedding categories.",
+          "properties": {
+            "venue": { "type": "boolean" },
+            "rings": { "type": "boolean" },
+            "attire": { "type": "boolean" },
+            "prewedding": { "type": "boolean" },
+            "favors": { "type": "boolean" },
+            "photoVideo": { "type": "boolean" },
+            "cards": { "type": "boolean" },
+            "extras": { "type": "boolean" }
+          },
+          "required": ["venue", "rings", "attire", "prewedding", "favors", "photoVideo", "cards", "extras"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "partner1FirstName",
+        "partner1LastName",
+        "partner2FirstName",
+        "partner2LastName",
+        "timeline",
+        "province",
+        "district",
+        "onboardingCompleted",
+        "checklist",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CategoryPlan": {
+      "title": "CategoryPlan",
+      "description": "Detailed booking status, selected vendor, preferences, and notes for one of the 8 wedding planning categories.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "categoryId": {
+          "type": "string",
+          "enum": ["venue", "rings", "attire", "prewedding", "favors", "photoVideo", "cards", "extras"]
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "selectedVendorId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "selectedVendorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "vendorPhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "estimatedBudget": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "province": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "district": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "ringStyle": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "favorMaxPrice": {
+          "type": "number"
+        },
+        "favorQuantity": {
+          "type": "number"
+        },
+        "selectedLocations": {
+          "type": "array",
+          "description": "Bounded list of up to 10 selected pre-wedding location IDs."
+        },
+        "selectedExtras": {
+          "type": "array",
+          "description": "Bounded list of up to 10 selected extra booth/service IDs."
+        },
+        "cardTemplate": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "cardTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "cardDateText": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "cardVenueText": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "cardMessage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "cardSentToShop": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "categoryId", "completed", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/couples/{coupleId}": {
+      "schema": { "$ref": "#/entities/CoupleProfile" },
+      "description": "Private wedding planning profile and checklist status owned by a single authenticated couple account."
+    },
+    "/couples/{coupleId}/plans/{categoryId}": {
+      "schema": { "$ref": "#/entities/CategoryPlan" },
+      "description": "Per-category vendor selections, design drafts, and booking notes for a couple."
+    }
+  }
+}
