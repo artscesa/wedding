@@ -72,6 +72,31 @@ export function ResilientImage({
   );
 }
 
+export function RomanticBackdrop({
+  imageSrc,
+  alt,
+}: {
+  imageSrc: string;
+  alt: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      {!failed && (
+        <img
+          src={imageSrc}
+          alt={alt}
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover object-center scale-[1.02]"
+        />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#FDFCFB]/68 via-[#FDFCFB]/82 to-[#FDFCFB]/92 backdrop-blur-[1.5px]" />
+    </div>
+  );
+}
+
 export function CategoryIcon({
   categoryId,
   className = 'w-6 h-6',

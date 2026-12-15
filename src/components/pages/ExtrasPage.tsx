@@ -13,6 +13,7 @@ import {
 import { EXTRAS_CATALOG, type ExtraServiceItem } from '../../data/weddingCatalog';
 import type { CategoryPlan, CoupleProfile } from '../../types/wedding';
 import { CategoryShell } from '../CategoryShell';
+import { ResilientImage } from '../CategoryVisual';
 
 interface ExtrasPageProps {
   profile: CoupleProfile;
@@ -105,53 +106,62 @@ export function ExtrasPage({
           return (
             <article
               key={item.id}
-              className={`bg-white rounded-3xl p-6 border flex flex-col justify-between transition-all ${
+              className={`bg-white rounded-3xl overflow-hidden border flex flex-col justify-between transition-all ${
                 picked
                   ? 'border-[#8C2D46] ring-2 ring-[#8C2D46]/20 shadow-md'
                   : 'border-[#E8E3DC] shadow-sm'
               }`}
             >
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="aspect-[16/9] w-full overflow-hidden bg-[#F5F1EC] relative">
+                  <ResilientImage
+                    src={item.image}
+                    alt={item.title}
+                    fallbackVariant="favor"
+                    fallbackTitle={item.title}
+                    className="w-full h-full object-cover"
+                  />
                   <div
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
+                    className={`absolute bottom-3 left-3 w-11 h-11 rounded-2xl flex items-center justify-center shadow-sm ${
                       picked
                         ? 'bg-[#8C2D46] text-white'
-                        : 'bg-[#F7F5F2] text-[#8C2D46]'
+                        : 'bg-white/95 text-[#8C2D46]'
                     }`}
                   >
                     <ExtraIcon type={item.iconType} />
                   </div>
                   {picked && (
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#8C2D46]">
-                      <CheckCircle2 className="w-4 h-4" />
+                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-[#8C2D46] text-white inline-flex items-center gap-1 text-xs font-semibold shadow-sm">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
                       เลือกไว้ในงานแล้ว
                     </span>
                   )}
                 </div>
 
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-[#231B1E]">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-[#6B5E62] mt-0.5">
-                    {item.shopName} · {item.duration}
+                <div className="p-6 space-y-3">
+                  <div>
+                    <h3 className="font-display text-xl font-semibold text-[#231B1E]">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#6B5E62] mt-0.5">
+                      {item.shopName} · {item.duration}
+                    </p>
+                  </div>
+
+                  <p className="text-sm text-[#5E5256] leading-relaxed">
+                    {item.description}
                   </p>
-                </div>
 
-                <p className="text-sm text-[#5E5256] leading-relaxed">
-                  {item.description}
-                </p>
-
-                <div className="pt-2 border-t border-[#EFEAE4] flex items-baseline justify-between gap-2">
-                  <span className="text-sm text-[#5E5256]">ราคาคร่าวๆ</span>
-                  <span className="font-semibold text-lg text-[#8C2D46] tabular-nums">
-                    {item.priceRange}
-                  </span>
+                  <div className="pt-2 border-t border-[#EFEAE4] flex items-baseline justify-between gap-2">
+                    <span className="text-sm text-[#5E5256]">ราคาคร่าวๆ</span>
+                    <span className="font-semibold text-lg text-[#8C2D46] tabular-nums">
+                      {item.priceRange}
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              <div className="mt-5 space-y-2.5">
+              <div className="px-6 pb-6 space-y-2.5">
                 <div className="flex items-center justify-between gap-3 text-sm">
                   <a
                     href={`tel:${item.phone.replace(/-/g, '')}`}

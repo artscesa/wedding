@@ -1,11 +1,13 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Circle, Loader2, Save } from 'lucide-react';
+import { PAGE_BACKGROUNDS } from '../data/weddingCatalog';
 import {
   CATEGORY_META,
   type CategoryId,
   type CategoryPlan,
   FIELD_LIMITS,
 } from '../types/wedding';
+import { ResilientImage, RomanticBackdrop } from './CategoryVisual';
 
 interface CategoryShellProps {
   categoryId: CategoryId;
@@ -110,10 +112,14 @@ export function CategoryShell({
     }
   };
 
+  const pageBg = PAGE_BACKGROUNDS[categoryId];
+
   return (
-    <div className="min-h-screen bg-[#FDFCFB] text-[#231B1E] pb-16">
+    <div className="min-h-screen bg-[#FDFCFB] text-[#231B1E] pb-16 relative">
+      <RomanticBackdrop imageSrc={pageBg} alt={meta.title} />
+
       {/* Compact Sticky Top Bar */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E8E3DC]">
+      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#E8E3DC]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           <button
             type="button"
@@ -144,13 +150,24 @@ export function CategoryShell({
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-8">
-        {/* Category Intro */}
-        <div className="border-b border-[#EFEAE4] pb-5">
-          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#231B1E] mb-1.5">
-            {meta.title}
-          </h2>
-          <p className="text-sm sm:text-base text-[#5E5256]">{meta.subtitle}</p>
+      <main className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-8">
+        {/* Unique Romantic Scenic Banner for this Subcategory */}
+        <div className="relative rounded-3xl overflow-hidden border border-[#E8E3DC] shadow-sm min-h-[160px] sm:min-h-[200px] flex items-end">
+          <ResilientImage
+            src={pageBg}
+            alt={meta.title}
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-[#1B1215]/85 via-[#1B1215]/45 to-[#1B1215]/15"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 p-5 sm:p-7 text-white max-w-2xl">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold mb-1.5">
+              {meta.title}
+            </h2>
+            <p className="text-sm sm:text-base text-white/90">{meta.subtitle}</p>
+          </div>
         </div>
 
         {/* Category Specific Content */}

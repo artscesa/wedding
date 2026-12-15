@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Heart, Loader2, MapPin, Calendar } from 'lucide-react';
-import { THAILAND_LOCATIONS } from '../data/weddingCatalog';
+import { PAGE_BACKGROUNDS, THAILAND_LOCATIONS } from '../data/weddingCatalog';
 import {
   CATEGORY_META,
   type CategoryId,
@@ -10,6 +10,7 @@ import {
   TIMELINE_OPTIONS,
   type WeddingTimeline,
 } from '../types/wedding';
+import { RomanticBackdrop } from './CategoryVisual';
 
 interface OnboardingSurveyProps {
   initialEmail?: string | null;
@@ -102,9 +103,13 @@ export function OnboardingSurvey({
   const completedCount = Object.values(checklist).filter(Boolean).length;
 
   return (
-    <div className="min-h-screen bg-[#FDFCFB] text-[#231B1E] flex flex-col">
+    <div className="min-h-screen bg-[#FDFCFB] text-[#231B1E] flex flex-col relative">
+      <RomanticBackdrop
+        imageSrc={PAGE_BACKGROUNDS.onboarding}
+        alt="ทางเดินพิธีแต่งงานประดับดอกไม้สีขาวและแสงแดดอ่อนๆ สุดโรแมนติก"
+      />
       {/* Clean compact header */}
-      <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-[#E8E3DC]">
+      <header className="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-[#E8E3DC]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 whitespace-nowrap shrink-0">
             <Heart className="w-5 h-5 text-[#8C2D46] fill-[#8C2D46]" />
@@ -132,7 +137,7 @@ export function OnboardingSurvey({
         </div>
       </header>
 
-      <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      <main className="relative z-10 flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
         {initialEmail && (
           <p className="text-xs text-[#6B5E62] mb-4">
             กำลังสมัครด้วยบัญชี: {initialEmail}

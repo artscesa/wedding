@@ -11,6 +11,7 @@ import {
   MapPin,
   Settings,
 } from 'lucide-react';
+import { CATEGORY_IMAGES, PAGE_BACKGROUNDS } from '../data/weddingCatalog';
 import {
   CATEGORY_META,
   type CategoryId,
@@ -18,7 +19,7 @@ import {
   type CoupleProfile,
   TIMELINE_OPTIONS,
 } from '../types/wedding';
-import { CategoryIcon } from './CategoryVisual';
+import { CategoryIcon, ResilientImage, RomanticBackdrop } from './CategoryVisual';
 
 interface DashboardHomeProps {
   profile: CoupleProfile;
@@ -63,9 +64,13 @@ export function DashboardHome({
   });
 
   return (
-    <div className="min-h-screen bg-[#FDFCFB] text-[#231B1E] pb-24 lg:pb-12">
+    <div className="min-h-screen bg-[#FDFCFB] text-[#231B1E] pb-24 lg:pb-12 relative">
+      <RomanticBackdrop
+        imageSrc={PAGE_BACKGROUNDS.dashboard}
+        alt="งานเลี้ยงแต่งงานกลางสวนยามค่ำคืนประดับไฟระยิบระยับสุดโรแมนติก"
+      />
       {/* Desktop & Mobile Top Navigation */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E8E3DC]">
+      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#E8E3DC]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Brand wordmark */}
           <button
@@ -133,9 +138,9 @@ export function DashboardHome({
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-8">
+      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-8">
         {/* Hero Readiness Overview */}
-        <section className="bg-white border border-[#E8E3DC] rounded-3xl p-6 sm:p-8 shadow-sm">
+        <section className="bg-white/95 backdrop-blur-sm border border-[#E8E3DC] rounded-3xl p-6 sm:p-8 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div className="lg:col-span-7 space-y-3">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#5E5256]">
@@ -255,37 +260,49 @@ export function DashboardHome({
                     key={cat.id}
                     type="button"
                     onClick={() => onSelectCategory(cat.id)}
-                    className={`group text-left rounded-2xl p-5 border transition-all flex flex-col justify-between min-h-[176px] active:scale-[0.99] ${
+                    className={`group text-left rounded-2xl overflow-hidden border transition-all flex flex-col justify-between active:scale-[0.99] ${
                       isDone
-                        ? 'bg-[#FAF6F7] border-[#D9BFC6] hover:border-[#8C2D46]'
-                        : 'bg-white border-[#E8E3DC] hover:border-[#A67C52] shadow-sm'
+                        ? 'bg-[#FAF6F7]/95 border-[#D9BFC6] hover:border-[#8C2D46]'
+                        : 'bg-white/95 border-[#E8E3DC] hover:border-[#A67C52] shadow-sm'
                     }`}
                   >
                     <div>
-                      <div className="flex items-start justify-between gap-3 mb-3.5">
+                      <div className="aspect-[16/9] w-full overflow-hidden bg-[#F5F1EC] relative">
+                        <ResilientImage
+                          src={CATEGORY_IMAGES[cat.id]}
+                          alt={cat.title}
+                          fallbackTitle={cat.title}
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                        />
                         <div
-                          className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-colors ${
+                          className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
+                          aria-hidden="true"
+                        />
+                        <div
+                          className={`absolute bottom-3 left-3 w-9 h-9 rounded-xl flex items-center justify-center shadow-sm ${
                             isDone
                               ? 'bg-[#8C2D46] text-white'
-                              : 'bg-[#F7F5F2] text-[#8C2D46] group-hover:bg-[#8C2D46]/10'
+                              : 'bg-white/95 text-[#8C2D46]'
                           }`}
                         >
-                          <CategoryIcon categoryId={cat.id} className="w-5 h-5" />
+                          <CategoryIcon categoryId={cat.id} className="w-4 h-4" />
                         </div>
-                        <span className="text-xs font-medium text-[#7D6E73] tabular-nums">
+                        <span className="absolute bottom-3 right-3 text-xs font-medium text-white/95 tabular-nums drop-shadow">
                           0{idx + 1}
                         </span>
                       </div>
 
-                      <h2 className="font-semibold text-lg text-[#231B1E] mb-1">
-                        {cat.title}
-                      </h2>
-                      <p className="text-xs sm:text-sm text-[#5E5256] leading-relaxed">
-                        {cat.subtitle}
-                      </p>
+                      <div className="p-4 sm:p-5 pb-2">
+                        <h2 className="font-semibold text-lg text-[#231B1E] mb-1">
+                          {cat.title}
+                        </h2>
+                        <p className="text-xs sm:text-sm text-[#5E5256] leading-relaxed">
+                          {cat.subtitle}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-[#ECE6DF] flex items-center justify-between gap-2">
+                    <div className="mx-4 sm:mx-5 mb-4 sm:mb-5 mt-2 pt-3 border-t border-[#ECE6DF] flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 min-w-0">
                         {isDone ? (
                           <>

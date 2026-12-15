@@ -12,6 +12,7 @@ import {
 import { CARD_SHOPS_CATALOG, type CardShopItem } from '../../data/weddingCatalog';
 import { type CategoryPlan, type CoupleProfile, FIELD_LIMITS } from '../../types/wedding';
 import { CategoryShell } from '../CategoryShell';
+import { ResilientImage } from '../CategoryVisual';
 
 interface CardsStudioPageProps {
   profile: CoupleProfile;
@@ -518,27 +519,38 @@ export function CardsStudioPage({
             return (
               <article
                 key={shop.id}
-                className={`bg-white rounded-3xl p-6 border flex flex-col justify-between transition-all ${
+                className={`bg-white rounded-3xl overflow-hidden border flex flex-col justify-between transition-all ${
                   isSelected
                     ? 'border-[#8C2D46] ring-2 ring-[#8C2D46]/20 shadow-md'
                     : 'border-[#E8E3DC] shadow-sm'
                 }`}
               >
-                <div className="space-y-3">
-                  <p className="text-xs text-[#6B5E62]">{shop.area}</p>
-                  <h3 className="font-display text-xl font-semibold text-[#231B1E]">
-                    {shop.name}
-                  </h3>
-                  <p className="font-semibold text-lg text-[#8C2D46] tabular-nums">
-                    {shop.pricePerCard}
-                  </p>
-                  <p className="text-xs text-[#5E5256] tabular-nums">
-                    สั่งขั้นต่ำ {shop.minOrder} ใบ
-                  </p>
-                  <p className="text-sm text-[#5E5256] leading-relaxed">{shop.features}</p>
+                <div>
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#F5F1EC]">
+                    <ResilientImage
+                      src={shop.image}
+                      alt={shop.name}
+                      fallbackVariant="favor"
+                      fallbackTitle={shop.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-6 space-y-3">
+                    <p className="text-xs text-[#6B5E62]">{shop.area}</p>
+                    <h3 className="font-display text-xl font-semibold text-[#231B1E]">
+                      {shop.name}
+                    </h3>
+                    <p className="font-semibold text-lg text-[#8C2D46] tabular-nums">
+                      {shop.pricePerCard}
+                    </p>
+                    <p className="text-xs text-[#5E5256] tabular-nums">
+                      สั่งขั้นต่ำ {shop.minOrder} ใบ
+                    </p>
+                    <p className="text-sm text-[#5E5256] leading-relaxed">{shop.features}</p>
+                  </div>
                 </div>
 
-                <div className="mt-6 space-y-2.5">
+                <div className="px-6 pb-6 space-y-2.5">
                   <a
                     href={`tel:${shop.phone.replace(/-/g, '')}`}
                     className="min-h-[44px] w-full px-3 py-2 rounded-xl border border-[#D8D0C6] bg-[#FDFCFB] hover:bg-[#F5F1EC] text-sm font-medium text-[#231B1E] flex items-center justify-center gap-1.5 tabular-nums"

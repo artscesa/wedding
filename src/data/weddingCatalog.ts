@@ -82,6 +82,37 @@ export const GENERATED_IMAGES = {
   attireBoutique: '/src/assets/images/wedding_attire_thai_gown_1797310745937.jpg',
   preweddingMountain: '/src/assets/images/prewedding_sea_mountain_1797310745474.jpg',
   favorsCrafts: '/src/assets/images/wedding_favors_crafts_1797310746521.jpg',
+  onboardingAisle: '/src/assets/images/bg_onboarding_aisle_1797316279007.jpg',
+  dashboardCourtyard: '/src/assets/images/bg_dashboard_courtyard_1797316279100.jpg',
+  photoVideoScene: '/src/assets/images/cat_photo_video_1797316279752.jpg',
+  cardsSuite: '/src/assets/images/cat_wedding_cards_1797316279843.jpg',
+  extrasCorner: '/src/assets/images/cat_wedding_extras_1797316278828.jpg',
+  venueSunsetBeach: '/src/assets/images/bg_venue_sunset_beach_1797316280636.jpg',
+} as const;
+
+export const CATEGORY_IMAGES = {
+  venue: GENERATED_IMAGES.venueGlasshouse,
+  rings: GENERATED_IMAGES.ringsShowcase,
+  attire: GENERATED_IMAGES.attireBoutique,
+  prewedding: GENERATED_IMAGES.preweddingMountain,
+  favors: GENERATED_IMAGES.favorsCrafts,
+  photoVideo: GENERATED_IMAGES.photoVideoScene,
+  cards: GENERATED_IMAGES.cardsSuite,
+  extras: GENERATED_IMAGES.extrasCorner,
+} as const;
+
+export const PAGE_BACKGROUNDS = {
+  welcome: GENERATED_IMAGES.heroCouple,
+  onboarding: GENERATED_IMAGES.onboardingAisle,
+  dashboard: GENERATED_IMAGES.dashboardCourtyard,
+  venue: GENERATED_IMAGES.venueSunsetBeach,
+  rings: GENERATED_IMAGES.ringsShowcase,
+  attire: GENERATED_IMAGES.attireBoutique,
+  prewedding: GENERATED_IMAGES.preweddingMountain,
+  favors: GENERATED_IMAGES.favorsCrafts,
+  photoVideo: GENERATED_IMAGES.photoVideoScene,
+  cards: GENERATED_IMAGES.cardsSuite,
+  extras: GENERATED_IMAGES.extrasCorner,
 } as const;
 
 export interface VenueItem {
@@ -128,6 +159,7 @@ export const VENUES_CATALOG: VenueItem[] = [
     phone: '02-630-5511',
     lineId: '@riversidewedding',
     highlights: 'ห้องบอลรูมวิวแม่น้ำเจ้าพระยา เพดานสูง 7 เมตร มีแพ็กเกจโต๊ะจีนและค็อกเทล',
+    image: GENERATED_IMAGES.dashboardCourtyard,
     motif: 'riverside',
   },
   {
@@ -142,6 +174,7 @@ export const VENUES_CATALOG: VenueItem[] = [
     phone: '02-216-3700',
     lineId: '@pathumwanwedding',
     highlights: 'เดินทางสะดวกติดรถไฟฟ้า ห้องจัดเลี้ยงหรูหรา แถมห้องพักบ่าวสาวคืนวันงาน',
+    image: GENERATED_IMAGES.onboardingAisle,
     motif: 'ballroom',
   },
   {
@@ -171,6 +204,7 @@ export const VENUES_CATALOG: VenueItem[] = [
     phone: '086-312-9940',
     lineId: '@chatuchakatrium',
     highlights: 'โถงกระจกโปร่งสบาย พร้อมทีมรันคิวงานเช้า-เที่ยงครบวงจร',
+    image: GENERATED_IMAGES.venueGlasshouse,
     motif: 'glasshouse',
   },
   {
@@ -185,6 +219,7 @@ export const VENUES_CATALOG: VenueItem[] = [
     phone: '081-902-4412',
     lineId: '@nonthaburiheritage',
     highlights: 'เรือนไทยไม้สักแท้ติดริมน้ำ รวมชุดขันหมาก พิธีสงฆ์ และอาหารไทยชาววัง',
+    image: GENERATED_IMAGES.dashboardCourtyard,
     motif: 'riverside',
   },
   {
@@ -199,6 +234,7 @@ export const VENUES_CATALOG: VenueItem[] = [
     phone: '02-583-9111',
     lineId: '@parkviewpakkret',
     highlights: 'ที่จอดรถกว้างขวางกว่า 200 คัน ญาติผู้ใหญ่เดินทางสะดวก มีห้องรับรองส่วนตัว',
+    image: GENERATED_IMAGES.onboardingAisle,
     motif: 'ballroom',
   },
   {
@@ -228,6 +264,7 @@ export const VENUES_CATALOG: VenueItem[] = [
     phone: '084-612-7733',
     lineId: '@maerimhills',
     highlights: 'จัดงานกลางแจ้งวิวภูเขาและสายหมอก อากาศเย็นสบายตลอดปี',
+    image: GENERATED_IMAGES.preweddingMountain,
     motif: 'garden',
   },
   {
@@ -242,6 +279,7 @@ export const VENUES_CATALOG: VenueItem[] = [
     phone: '038-255-700',
     lineId: '@oceanbreezewed',
     highlights: 'ซุ้มดอกไม้ริมหาดส่วนตัว ชมพระอาทิตย์ตกยามเย็น พร้อม After Party ริมสระ',
+    image: GENERATED_IMAGES.venueSunsetBeach,
     motif: 'riverside',
   },
   {
@@ -256,6 +294,7 @@ export const VENUES_CATALOG: VenueItem[] = [
     phone: '038-381-445',
     lineId: '@bangsaenbayview',
     highlights: 'ห้องจัดเลี้ยงติดทะเล เดินทางจากกรุงเทพฯ เพียง 1 ชั่วโมง อาหารทะเลสดใหม่',
+    image: GENERATED_IMAGES.venueSunsetBeach,
     motif: 'ballroom',
   },
   {
@@ -270,6 +309,7 @@ export const VENUES_CATALOG: VenueItem[] = [
     phone: '076-318-220',
     lineId: '@andamansunset',
     highlights: 'วิลล่าส่วนตัวริมทะเลอันดามัน เหมาะสำหรับงานแต่งงานสุดโรแมนติก',
+    image: GENERATED_IMAGES.venueSunsetBeach,
     motif: 'riverside',
   },
 ];
@@ -335,6 +375,7 @@ export const RING_SHOPS_CATALOG: RingShopItem[] = [
       eternity: 34500,
       minimal_pair: 28500,
     },
+    image: GENERATED_IMAGES.ringsShowcase,
   },
   {
     id: 'ring-3',
@@ -372,6 +413,7 @@ export const RING_SHOPS_CATALOG: RingShopItem[] = [
       eternity: 31900,
       minimal_pair: 25900,
     },
+    image: GENERATED_IMAGES.ringsShowcase,
   },
   {
     id: 'ring-5',
@@ -390,6 +432,7 @@ export const RING_SHOPS_CATALOG: RingShopItem[] = [
       eternity: 32500,
       minimal_pair: 26800,
     },
+    image: GENERATED_IMAGES.ringsShowcase,
   },
   {
     id: 'ring-6',
@@ -408,6 +451,7 @@ export const RING_SHOPS_CATALOG: RingShopItem[] = [
       eternity: 35000,
       minimal_pair: 29000,
     },
+    image: GENERATED_IMAGES.ringsShowcase,
   },
 ];
 
@@ -447,6 +491,7 @@ export const ATTIRE_SHOPS_CATALOG: AttireShopItem[] = [
     promotion: 'ทดลองชุดฟรี 3 ชุด · ฟรีบริการแก้ไซส์พอดีตัวก่อนวันงาน 7 วัน',
     phone: '089-440-1212',
     lineId: '@milanminimal',
+    image: GENERATED_IMAGES.attireBoutique,
   },
   {
     id: 'attire-3',
@@ -470,6 +515,7 @@ export const ATTIRE_SHOPS_CATALOG: AttireShopItem[] = [
     promotion: 'ตัดสูทเจ้าบ่าว 1 ชุด แถมเชิ้ตสั่งตัด + เนคไทผ้าไหมฟรี',
     phone: '02-611-7890',
     lineId: '@thesuittailor',
+    image: GENERATED_IMAGES.attireBoutique,
   },
 ];
 
@@ -553,6 +599,7 @@ export const PREWEDDING_LOCATIONS: PreWeddingLocationItem[] = [
     provinceLabel: 'ชลบุรี · พัทยา',
     vibe: 'ริมทะเลลมเย็น หาดทรายขาว และแสงสีทองยามเย็น',
     bestTime: '16:30 – 18:15 น.',
+    image: GENERATED_IMAGES.venueSunsetBeach,
     sceneTheme: 'beach',
   },
   {
@@ -561,6 +608,7 @@ export const PREWEDDING_LOCATIONS: PreWeddingLocationItem[] = [
     provinceLabel: 'กรุงเทพมหานคร',
     vibe: 'ต้นไม้ใหญ่ สนามหญ้าสีเขียว บรรยากาศเป็นธรรมชาติในเมือง',
     bestTime: '07:00 – 09:30 น.',
+    image: GENERATED_IMAGES.heroCouple,
     sceneTheme: 'garden',
   },
   {
@@ -569,6 +617,7 @@ export const PREWEDDING_LOCATIONS: PreWeddingLocationItem[] = [
     provinceLabel: 'กรุงเทพมหานคร',
     vibe: 'ตึกเก่าคลาสสิก สตรีทอาร์ต วินเทจมีเอกลักษณ์',
     bestTime: '15:30 – 17:30 น.',
+    image: GENERATED_IMAGES.photoVideoScene,
     sceneTheme: 'oldtown',
   },
   {
@@ -577,6 +626,7 @@ export const PREWEDDING_LOCATIONS: PreWeddingLocationItem[] = [
     provinceLabel: 'กรุงเทพมหานคร',
     vibe: 'ไม่ร้อน ไม่เปียกฝน ควบคุมแสงสวยสไตล์เกาหลี',
     bestTime: 'ได้ตลอดทั้งวัน',
+    image: GENERATED_IMAGES.attireBoutique,
     sceneTheme: 'studio',
   },
   {
@@ -585,6 +635,7 @@ export const PREWEDDING_LOCATIONS: PreWeddingLocationItem[] = [
     provinceLabel: 'นครราชสีมา',
     vibe: 'ปราสาทหิน ทุ่งดอกไม้ และทิวเขาเหมือนอยู่ต่างประเทศ',
     bestTime: '16:00 – 18:00 น.',
+    image: GENERATED_IMAGES.onboardingAisle,
     sceneTheme: 'cafe',
   },
 ];
@@ -668,6 +719,7 @@ export const FAVORS_CATALOG: FavorProductItem[] = [
     reviewCount: 205,
     reviewQuote: 'ราคาประหยัด ผ้าหนาเกินราคา แขกเอาไปใส่ของต่อได้จริง คุ้มมากๆ ครับ',
     reviewerName: 'คุณบอย & คุณแพร (สั่ง 500 ชิ้น)',
+    image: GENERATED_IMAGES.favorsCrafts,
     itemType: 'bag',
   },
   {
@@ -683,6 +735,7 @@ export const FAVORS_CATALOG: FavorProductItem[] = [
     reviewCount: 84,
     reviewQuote: 'ตลับสวยดูแพงมาก แม่เจ้าบ่าวชอบสุดๆ ส่งตรงเวลาไม่เลทเลยค่ะ',
     reviewerName: 'คุณมายด์ & คุณเจ (สั่ง 350 ชิ้น)',
+    image: GENERATED_IMAGES.favorsCrafts,
     itemType: 'tea',
   },
   {
@@ -698,6 +751,7 @@ export const FAVORS_CATALOG: FavorProductItem[] = [
     reviewCount: 163,
     reviewQuote: 'งานด่วนก็ทำทัน ราคาเบาๆ แต่ดูเรียบร้อยเหมาะกับงานหมั้นพิธีเช้ามากค่ะ',
     reviewerName: 'คุณอ้อม & คุณตั้ม (สั่ง 400 ชิ้น)',
+    image: GENERATED_IMAGES.favorsCrafts,
     itemType: 'sachet',
   },
 ];
@@ -715,6 +769,7 @@ export interface PhotoVideoTeamItem {
   portfolioHighlights: string[];
   phone: string;
   lineId: string;
+  image: string;
 }
 
 export const PHOTO_VIDEO_CATALOG: PhotoVideoTeamItem[] = [
@@ -733,6 +788,7 @@ export const PHOTO_VIDEO_CATALOG: PhotoVideoTeamItem[] = [
     ],
     phone: '081-776-5432',
     lineId: '@memoryframeteam',
+    image: GENERATED_IMAGES.photoVideoScene,
   },
   {
     id: 'pv-2',
@@ -749,6 +805,7 @@ export const PHOTO_VIDEO_CATALOG: PhotoVideoTeamItem[] = [
     ],
     phone: '089-123-8877',
     lineId: '@akecandid',
+    image: GENERATED_IMAGES.heroCouple,
   },
   {
     id: 'pv-3',
@@ -765,6 +822,7 @@ export const PHOTO_VIDEO_CATALOG: PhotoVideoTeamItem[] = [
     ],
     phone: '086-455-9011',
     lineId: '@lovestorycinema',
+    image: GENERATED_IMAGES.dashboardCourtyard,
   },
   {
     id: 'pv-4',
@@ -781,6 +839,7 @@ export const PHOTO_VIDEO_CATALOG: PhotoVideoTeamItem[] = [
     ],
     phone: '084-889-2311',
     lineId: '@onedaywedding',
+    image: GENERATED_IMAGES.preweddingMountain,
   },
 ];
 
@@ -793,6 +852,7 @@ export interface CardShopItem {
   features: string;
   phone: string;
   lineId: string;
+  image: string;
 }
 
 export const CARD_SHOPS_CATALOG: CardShopItem[] = [
@@ -805,6 +865,7 @@ export const CARD_SHOPS_CATALOG: CardShopItem[] = [
     features: 'กระดาษการ์ดอาร์ต 300 แกรม ปั๊มฟอยล์ทองได้ ส่งแบบออนไลน์ปุ๊บคอนเฟิร์มคิวพิมพ์ทันที',
     phone: '081-223-4567',
     lineId: '@cardrakstudio',
+    image: GENERATED_IMAGES.cardsSuite,
   },
   {
     id: 'card-shop-2',
@@ -815,6 +876,7 @@ export const CARD_SHOPS_CATALOG: CardShopItem[] = [
     features: 'พิมพ์รูปคู่รักสีคมชัด แถมฟรีไฟล์ E-Card สำหรับส่ง Line และอีเมล',
     phone: '089-665-7700',
     lineId: '@lamoonpress',
+    image: GENERATED_IMAGES.cardsSuite,
   },
   {
     id: 'card-shop-3',
@@ -825,6 +887,7 @@ export const CARD_SHOPS_CATALOG: CardShopItem[] = [
     features: 'รับทำจำนวนน้อยตั้งแต่ 50 ใบ เหมาะกับงานอบอุ่นในครอบครัว',
     phone: '02-215-8832',
     lineId: '@siampapercraft',
+    image: GENERATED_IMAGES.cardsSuite,
   },
 ];
 
@@ -838,6 +901,7 @@ export interface ExtraServiceItem {
   phone: string;
   lineId: string;
   iconType: 'phone_booth' | 'photo_booth' | 'claw' | 'painter' | 'bar' | 'dessert';
+  image: string;
 }
 
 export const EXTRAS_CATALOG: ExtraServiceItem[] = [
@@ -851,6 +915,7 @@ export const EXTRAS_CATALOG: ExtraServiceItem[] = [
     phone: '081-334-7890',
     lineId: '@helloweddingth',
     iconType: 'phone_booth',
+    image: GENERATED_IMAGES.extrasCorner,
   },
   {
     id: 'extra-photobooth',
@@ -862,6 +927,7 @@ export const EXTRAS_CATALOG: ExtraServiceItem[] = [
     phone: '089-880-1123',
     lineId: '@snappybooth',
     iconType: 'photo_booth',
+    image: GENERATED_IMAGES.extrasCorner,
   },
   {
     id: 'extra-claw',
@@ -873,6 +939,7 @@ export const EXTRAS_CATALOG: ExtraServiceItem[] = [
     phone: '086-229-5501',
     lineId: '@funnyarcade',
     iconType: 'claw',
+    image: GENERATED_IMAGES.dashboardCourtyard,
   },
   {
     id: 'extra-painter',
@@ -884,6 +951,7 @@ export const EXTRAS_CATALOG: ExtraServiceItem[] = [
     phone: '084-771-3399',
     lineId: '@artoncanvas',
     iconType: 'painter',
+    image: GENERATED_IMAGES.photoVideoScene,
   },
   {
     id: 'extra-bar',
@@ -895,6 +963,7 @@ export const EXTRAS_CATALOG: ExtraServiceItem[] = [
     phone: '082-554-8899',
     lineId: '@barrakbar',
     iconType: 'bar',
+    image: GENERATED_IMAGES.venueGlasshouse,
   },
   {
     id: 'extra-dessert',
@@ -906,5 +975,6 @@ export const EXTRAS_CATALOG: ExtraServiceItem[] = [
     phone: '085-660-4411',
     lineId: '@wanlamoon',
     iconType: 'dessert',
+    image: GENERATED_IMAGES.favorsCrafts,
   },
 ];

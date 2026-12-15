@@ -7,6 +7,7 @@ import {
 } from '../../data/weddingCatalog';
 import type { CategoryPlan, CoupleProfile } from '../../types/wedding';
 import { CategoryShell } from '../CategoryShell';
+import { ResilientImage } from '../CategoryVisual';
 
 interface PhotoVideoPageProps {
   profile: CoupleProfile;
@@ -87,15 +88,25 @@ export function PhotoVideoPage({
           return (
             <article
               key={team.id}
-              className={`bg-white rounded-3xl p-6 border flex flex-col justify-between transition-all ${
+              className={`bg-white rounded-3xl overflow-hidden border flex flex-col justify-between transition-all ${
                 isSelected
                   ? 'border-[#8C2D46] ring-2 ring-[#8C2D46]/20 shadow-md'
                   : 'border-[#E8E3DC] shadow-sm'
               }`}
             >
-              <div className="space-y-4">
-                {/* Portfolio Preview Strip (Architectural Vector Frame) */}
-                <div className="rounded-2xl bg-[#F7F5F2] border border-[#EAE4DC] p-4 flex items-center justify-between gap-4">
+              <div>
+                <div className="aspect-[16/9] w-full overflow-hidden bg-[#F5F1EC]">
+                  <ResilientImage
+                    src={team.image}
+                    alt={team.teamName}
+                    fallbackVariant="couple"
+                    fallbackTitle={team.teamName}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-6 space-y-4">
+                  {/* Portfolio Preview Strip */}
+                  <div className="rounded-2xl bg-[#F7F5F2] border border-[#EAE4DC] p-4 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-xl bg-white text-[#8C2D46] flex items-center justify-center shadow-sm">
                       {team.category === 'video' ? (
@@ -137,9 +148,10 @@ export function PhotoVideoPage({
                     ))}
                   </ul>
                 </div>
+                </div>
               </div>
 
-              <div className="mt-6 space-y-2.5">
+              <div className="px-6 pb-6 space-y-2.5">
                 <div className="flex items-center justify-between gap-3 text-sm">
                   <a
                     href={`tel:${team.phone.replace(/-/g, '')}`}
